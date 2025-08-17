@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Automation Assistant — коммерческое предложение</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      color: #e4e4e7;
+      background: #0a0a0f;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Animated Background */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #16213e 100%);
+    }
+
+    .bg-animation::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.2) 0%, transparent 50%);
+      animation: gradientShift 8s ease-in-out infinite;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+      50% { opacity: 0.8; transform: scale(1.1) rotate(180deg); }
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(120, 219, 255, 0.6);
+      border-radius: 50%;
+      animation: float 6s infinite linear;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100px) scale(1); opacity: 0; }
+    }
+
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glassmorphism Header */
+    .header {
+      text-align: center;
+      padding: 80px 20px;
+      background: rgba(30, 30, 50, 0.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      margin-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, transparent, rgba(120, 219, 255, 0.1), transparent);
+      animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .header h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 900;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #78dbff, #ff77c6, #7877c6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      z-index: 1;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { filter: drop-shadow(0 0 20px rgba(120, 219, 255, 0.3)); }
+      to { filter: drop-shadow(0 0 40px rgba(255, 119, 198, 0.5)); }
+    }
+
+    .header p {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      opacity: 0.9;
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(120, 219, 255, 0.2);
+      border: 1px solid rgba(120, 219, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(120, 219, 255, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 20px 10px rgba(120, 219, 255, 0.1); }
+    }
+
+    /* Cards with hover effects */
+    .card {
+      background: rgba(30, 30, 50, 0.6);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 32px;
+      margin: 24px 0;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(120, 219, 255, 0.1) 0%, rgba(255, 119, 198, 0.1) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(120, 219, 255, 0.4);
+      box-shadow: 0 20px 60px rgba(120, 219, 255, 0.2);
+    }
+
+    .card h2 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #f8fafc;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+
+    /* Enhanced buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 32px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      margin: 8px;
+      min-width: 160px;
+      border: 2px solid transparent;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 16px;
+      padding: 2px;
+      background: linear-gradient(135deg, #78dbff, #ff77c6);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      -webkit-mask-composite: xor;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #78dbff, #ff77c6);
+      color: #0a0a0f;
+      font-weight: 700;
+    }
+
+    .btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(120, 219, 255, 0.4);
+      filter: brightness(1.1);
+    }
+
+    .btn.secondary {
+      background: rgba(30, 30, 50, 0.8);
+      color: #e4e4e7;
+      backdrop-filter: blur(10px);
+    }
+
+    .btn.secondary:hover {
+      transform: translateY(-2px);
+      background: rgba(50, 50, 70, 0.9);
+      box-shadow: 0 12px 40px rgba(255, 119, 198, 0.3);
+    }
+
+    /* Pricing cards */
+    .pricing-grid {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin: 32px 0;
+    }
+
+    .price-card {
+      background: rgba(30, 30, 50, 0.8);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+    }
+
+    .price-card.featured {
+      border: 2px solid rgba(120, 219, 255, 0.5);
+      transform: scale(1.05);
+    }
+
+    .price-card.featured::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(120, 219, 255, 0.1), rgba(255, 119, 198, 0.1));
+      z-index: -1;
+    }
+
+    .price-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: rgba(120, 219, 255, 0.4);
+      box-shadow: 0 20px 60px rgba(120, 219, 255, 0.2);
+    }
+
+    .price-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #78dbff;
+    }
+
+    .price-amount {
+      font-size: 2.5rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #78dbff, #ff77c6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    /* Features list */
+    .features {
+      list-style: none;
+      text-align: left;
+    }
+
+    .features li {
+      padding: 12px 0;
+      position: relative;
+      padding-left: 32px;
+      color: #cbd5e1;
+    }
+
+    .features li::before {
+      content: "✨";
+      position: absolute;
+      left: 0;
+      font-size: 1.2rem;
+    }
+
+    /* Contact section */
+    .contact-section {
+      background: rgba(30, 30, 50, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      margin-top: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 0deg, transparent, rgba(120, 219, 255, 0.1), transparent);
+      animation: rotate 8s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .contact-section > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Responsive design */
+    @media (max-width: 768px) {
+      .wrap {
+        padding: 16px;
+      }
+      
+      .header {
+        padding: 60px 16px;
+      }
+      
+      .card {
+        padding: 24px;
+      }
+      
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .btn {
+        width: 100%;
+        margin: 8px 0;
+      }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: rgba(30, 30, 50, 0.5);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #78dbff, #ff77c6);
+      border-radius: 10px;
+    }
+
+    /* Loading animation */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      animation: fadeInUp 0.6s ease forwards;
+    }
+
+    .card:nth-child(2) { animation-delay: 0.1s; }
+    .card:nth-child(3) { animation-delay: 0.2s; }
+    .card:nth-child(4) { animation-delay: 0.3s; }
+
+    /* Holographic text effect */
+    .holographic {
+      background: linear-gradient(45deg, #ff006e, #8338ec, #3a86ff, #06ffa5, #ffbe0b);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: hologram 3s ease-in-out infinite;
+    }
+
+    @keyframes hologram {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated background -->
+  <div class="bg-animation"></div>
+  
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="wrap">
+    <div class="header">
+      <div class="ai-badge">
+        🤖 Powered by AI
+      </div>
+      <h1>AI Automation Assistant</h1>
+      <p>Революционная <span class="holographic">автоматизация бизнес-процессов</span> через интеллектуальные решения</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>🎯 Преимущества</h2>
+        <ul class="features">
+          <li>Молниеносные ответы 24/7</li>
+          <li>Живое демо прямо в чате</li>
+          <li>Умная передача лидов</li>
+          <li>Экономия до 70% времени</li>
+          <li>Рост конверсии на 18%</li>
+          <li>Полная автоматизация рутины</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h2>⚡ Как работает магия</h2>
+        <div style="text-align: left;">
+          <p style="margin: 16px 0;"><strong>1️⃣ Клиент пишет</strong> → ИИ мгновенно анализирует запрос</p>
+          <p style="margin: 16px 0;"><strong>2️⃣ Умный ответ</strong> → персонализированное решение + материалы</p>
+          <p style="margin: 16px 0;"><strong>3️⃣ Автозаявка</strong> → горячий лид попадает к менеджеру</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>💎 Инвестиции в будущее</h2>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-title">Start</div>
+          <div class="price-amount">$100</div>
+          <p style="color: #94a3b8;">Базовая ИИ автоматизация</p>
+        </div>
+        <div class="price-card featured">
+          <div class="price-title">Pro</div>
+          <div class="price-amount">$300</div>
+          <p style="color: #94a3b8;">Полный ИИ арсенал</p>
+        </div>
+        <div class="price-card">
+          <div class="price-title">Enterprise</div>
+          <div class="price-amount">∞</div>
+          <p style="color: #94a3b8;">Безграничные возможности</p>
+        </div>
+      </div>
+      
+      <div style="text-align: center; margin-top: 40px;">
+        <a class="btn primary" href="https://t.me/muratovf11">
+          🤖 Протестировать Агента
+        </a>
+      </div>
+      
+      <div style="text-align: center; margin-top: 24px;">
+        <small style="opacity: 0.7;">🔮 Powered by AI • Политика конфиденциальности • NDA гарантия</small>
+      </div>
+    </div>
+
+    <div class="contact-section">
+      <h3 style="font-size: 2rem; margin-bottom: 24px;">🌟 Начнем трансформацию</h3>
+      <div style="display: grid; gap: 16px; max-width: 600px; margin: 0 auto; text-align: left;">
+        <p><strong>📧 Email:</strong> muratovfurkat11@gmail.com</p>
+        <p><strong>💬 Telegram:</strong> @muratovf11</p>
+        <p><strong>🌍 Локация:</strong> Ташкент, Узбекистан</p>
+        <p><strong>⚡ Ответ:</strong> В течение 2 часов</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 50;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 6 + 's';
+        particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // Initialize particles when page loads
+    document.addEventListener('DOMContentLoaded', createParticles);
+    
+    // Add smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+    
+    // Add click animations to buttons
+    document.querySelectorAll('.btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const ripple = document.createElement('div');
+        ripple.style.position = 'absolute';
+        ripple.style.borderRadius = '50%';
+        ripple.style.background = 'rgba(255, 255, 255, 0.6)';
+        ripple.style.transform = 'scale(0)';
+        ripple.style.animation = 'ripple 0.6s linear';
+        ripple.style.left = (e.clientX - e.target.offsetLeft) + 'px';
+        ripple.style.top = (e.clientY - e.target.offsetTop) + 'px';
+        ripple.style.width = ripple.style.height = '20px';
+        
+        this.appendChild(ripple);
+        
+        setTimeout(() => {
+          ripple.remove();
+        }, 600);
+      });
+    });
+  </script>
+
+  <style>
+    @keyframes ripple {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+  </style>
+</body>
+</html>
